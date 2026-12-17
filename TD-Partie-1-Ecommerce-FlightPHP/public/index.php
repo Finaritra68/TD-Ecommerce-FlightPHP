@@ -91,4 +91,29 @@ Flight::route('/categorie/@id:[0-9]+', function ($id): void {
         'active' => $idCategorie
     ]);
 });
+
+// Fiche détaillée d'un produit
+Flight::route('/produit/@id:[0-9]+', function ($id): void {
+    $pdo = Flight::db();
+    $idProduit = (int) $id;
+
+    $produit = produit_par_id($pdo, $idProduit);
+
+    if ($produit === null) {
+        Flight::halt(404, 'Produit introuvable.');
+    }
+
+    $similaires = produits_similaires(
+        $pdo,
+        (int) $produit['categorie_id'],
+        $idProduit,
+        4
+    );
+
+    page('produit', [
+        'titre' => $produit['nom'],
+        'produit' => $produit,
+        'similaires' => $similaires
+    ]);
+});
 Flight::start();

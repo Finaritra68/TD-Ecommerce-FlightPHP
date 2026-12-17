@@ -151,3 +151,134 @@ section .category-grid > a:nth-child(4) { margin-top: 56px; }
 .tpl-style-85 > article:nth-child(3n+2) {
     margin-top: 56px;
 }
+
+/* Fiche produit */
+.fiche-produit {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 50px 40px 90px;
+}
+
+.fiche-fil-ariane {
+    margin-bottom: 35px;
+    font-size: 14px;
+    color: var(--discret);
+}
+
+.fiche-produit-contenu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 55px;
+    align-items: center;
+}
+
+.fiche-produit-photo img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.fiche-produit-infos {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.fiche-categorie {
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-size: 13px;
+}
+
+.fiche-produit-infos h1 {
+    margin: 0;
+    font-family: var(--titre);
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.fiche-prix {
+    margin: 0;
+    font-family: var(--titre);
+    font-size: 36px;
+    color: var(--accent);
+}
+
+.fiche-description {
+    font-size: 17px;
+    color: var(--texte-2);
+}
+
+.fiche-commande {
+    border-top: 1.5px solid var(--texte);
+    padding-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.fiche-quantite {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.fiche-quantite button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid var(--texte);
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#quantite {
+    min-width: 30px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.fiche-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+}
+
+#total {
+    font-family: var(--titre);
+    font-size: 30px;
+}
+
+.fiche-bouton {
+    min-height: 60px;
+    background: var(--accent);
+    color: white;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+@media (max-width: 750px) {
+    .fiche-produit {
+        padding: 30px 20px 60px;
+    }
+
+    .fiche-produit-contenu {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .fiche-produit-infos h1 {
+        font-size: 38px;
+    }
+}
