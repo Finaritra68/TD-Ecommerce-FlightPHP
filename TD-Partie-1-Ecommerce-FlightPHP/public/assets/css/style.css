@@ -139,3 +139,15 @@ section .category-grid > a:nth-child(4) { margin-top: 56px; }
 .tpl-style-28 > a:nth-child(even) {
     margin-top: 56px;
 }
+/* Images des produits */
+.product-image {
+    width: 100%;
+    aspect-ratio: 370 / 390;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Décalage de la deuxième carte de chaque rangée */
+.tpl-style-85 > article:nth-child(3n+2) {
+    margin-top: 56px;
+}

@@ -34,25 +34,80 @@
 </div>
 </section>
 <section class="tpl-style-35" id="nouveautes">
-<h2 class="tpl-style-36">Les nouveautés</h2>
-<div class="tpl-style-37" id="femmes">
-<div class="tpl-style-29"><h3 class="tpl-style-38">Femmes</h3><p class="tpl-style-39">Des détails soignés, du jour au soir.</p><a class="tpl-style-40" href="#">Tout voir</a></div>
-<a class="tpl-style-41" href="#"><img alt="New Green Jacket" class="tpl-style-42" src="/assets/images/women-01.jpg"/><span class="tpl-style-43"><span class="tpl-style-44">New Green Jacket</span><span class="tpl-style-45">$75.00</span></span></a>
-<a class="tpl-style-41" href="#"><img alt="Classic Dress" class="tpl-style-42" src="/assets/images/women-02.jpg"/><span class="tpl-style-43"><span class="tpl-style-44">Classic Dress</span><span class="tpl-style-45">$45.00</span></span></a>
-<a class="tpl-style-41" href="#"><img alt="Spring Collection" class="tpl-style-42" src="/assets/images/women-03.jpg"/><span class="tpl-style-43"><span class="tpl-style-44">Spring Collection</span><span class="tpl-style-45">$130.00</span></span></a>
-</div>
-<div class="tpl-style-37" id="hommes">
-<div class="tpl-style-29"><h3 class="tpl-style-38">Hommes</h3><p class="tpl-style-39">Des basiques solides et quelques audaces.</p><a class="tpl-style-40" href="#">Tout voir</a></div>
-<a class="tpl-style-41" href="#"><img alt="Classic Spring" class="tpl-style-42" src="/assets/images/men-01.jpg"/><span class="tpl-style-43"><span class="tpl-style-44">Classic Spring</span><span class="tpl-style-45">$120.00</span></span></a>
-<a class="tpl-style-41" href="#"><img alt="Air Force 1 X" class="tpl-style-42" src="/assets/images/men-02.jpg"/><span class="tpl-style-43"><span class="tpl-style-44">Air Force 1 X</span><span class="tpl-style-45">$90.00</span></span></a>
-<a class="tpl-style-41" href="#"><img alt="Love Nana '20" class="tpl-style-42" src="/assets/images/men-03.jpg"/><span class="tpl-style-43"><span class="tpl-style-44">Love Nana ‘20</span><span class="tpl-style-45">$150.00</span></span></a>
-</div>
-<div class="tpl-style-46" id="enfants">
-<div class="tpl-style-29"><h3 class="tpl-style-38">Enfants</h3><p class="tpl-style-39">Confortable, résistant, prêt pour la récré.</p><a class="tpl-style-40" href="#">Tout voir</a></div>
-<a class="tpl-style-41" href="#"><img alt="School Collection" class="tpl-style-42" src="/assets/images/kid-01.jpg"/><span class="tpl-style-43"><span class="tpl-style-44">School Collection</span><span class="tpl-style-45">$80.00</span></span></a>
-<a class="tpl-style-41" href="#"><img alt="Summer Cap" class="tpl-style-42" src="/assets/images/kid-02.jpg"/><span class="tpl-style-43"><span class="tpl-style-44">Summer Cap</span><span class="tpl-style-45">$12.00</span></span></a>
-<a class="tpl-style-41" href="#"><img alt="Classic Kid" class="tpl-style-42" src="/assets/images/kid-03.jpg"/><span class="tpl-style-43"><span class="tpl-style-44">Classic Kid</span><span class="tpl-style-45">$30.00</span></span></a>
-</div>
+<section class="tpl-style-35" id="nouveautes">
+
+    <h2 class="tpl-style-36">Les nouveautés</h2>
+
+    <?php foreach ($categories as $categorie): ?>
+
+        <?php
+        $nouveautes = derniers_produits(
+            Flight::db(),
+            (int) $categorie['id'],
+            3
+        );
+        ?>
+
+        <div class="tpl-style-37" id="categorie-<?= e($categorie['id']) ?>">
+
+            <div class="tpl-style-29">
+
+                <h3 class="tpl-style-38">
+                    <?= e($categorie['nom']) ?>
+                </h3>
+
+                <p class="tpl-style-39">
+                    <?= e($categorie['description']) ?>
+                </p>
+
+                <a
+                    class="tpl-style-40"
+                    href="/categorie/<?= e($categorie['id']) ?>"
+                >
+                    Tout voir
+                </a>
+
+            </div>
+
+            <?php foreach ($nouveautes as $produit): ?>
+
+                <a
+                    class="tpl-style-41"
+                    href="/produit/<?= e($produit['id']) ?>"
+                >
+
+                    <img
+                        alt="<?= e($produit['nom']) ?>"
+                        class="tpl-style-42"
+                        src="/<?= e($produit['photo']) ?>"
+                    >
+
+                    <span class="tpl-style-43">
+
+                        <span class="tpl-style-44">
+                            <?= e($produit['nom']) ?>
+                        </span>
+
+                        <span class="tpl-style-45">
+                            $<?= number_format(
+                                (float) $produit['prix'],
+                                2,
+                                '.',
+                                ''
+                            ) ?>
+                        </span>
+
+                    </span>
+
+                </a>
+
+            <?php endforeach; ?>
+
+        </div>
+
+    <?php endforeach; ?>
+
+</section>
 </section>
 <section class="tpl-style-47">
 <div class="tpl-style-48">

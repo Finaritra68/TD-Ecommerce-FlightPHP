@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../app/models/categorie.php';
+require_once __DIR__ . '/../app/models/produit.php';
 
 Flight::set(
     'flight.views.path',
@@ -68,4 +69,26 @@ Flight::route('/', function (): void {
     page('home', ['titre' => 'Accueil']);
 });
 
+// Page de tous les produits
+Flight::route('/produits', function (): void {
+    page('produits', [
+        'titre' => 'Tous nos produits',
+        'produits' => tous_les_produits(Flight::db()),
+        'active' => null
+    ]);
+});
+
+// Page des produits d'une catégorie
+Flight::route('/categorie/@id:[0-9]+', function ($id): void {
+    $idCategorie = (int) $id;
+
+    page('produits', [
+        'titre' => 'Produits par catégorie',
+        'produits' => produits_par_categorie(
+            Flight::db(),
+            $idCategorie
+        ),
+        'active' => $idCategorie
+    ]);
+});
 Flight::start();
