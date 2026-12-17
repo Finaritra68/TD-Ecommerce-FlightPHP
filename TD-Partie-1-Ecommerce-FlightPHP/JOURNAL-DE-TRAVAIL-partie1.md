@@ -1,51 +1,44 @@
 # Journal de travail : TD E-commerce FlightPHP, partie 1 (site public)
 
-> Fichier à remplir **pendant** le TD (et non à la fin) et à rendre à la racine du dépôt Git, sous le nom `JOURNAL-DE-TRAVAIL-partie1.md`. La partie 2 aura son propre journal.
-> Chaque ligne doit permettre d'identifier **qui** a fait **quoi**, **quand**, avec **quel commit** et **quel prompt**.
-> Supprimer les lignes d'exemple (marquées *Exemple*) avant le rendu.
-
----
-
 ## 1. Identification
 
 | Champ | Valeur |
 |---|---|
-| Promotion / groupe |DSP6 |
-| Date du TD | 17/12/2026|
-| Dépôt Git (URL) |https://github.com/Finaritra68/TD-Ecommerce-FlightPHP.git |
+| Promotion / groupe | DSP6 |
+| Date du TD | 17/12/2026 |
+| Dépôt Git (URL) | https://github.com/Finaritra68/TD-Ecommerce-FlightPHP.git |
 | Branche rendue | `main` |
 | Dernier commit rendu (hash) | |
 | Lien vers le dépôt public ou accès donné à l'enseignant | |
 
 ### Membres du groupe
 
-| N° | Nom | Prénom | Numéro d'étudiant | E-mail | Identifiant Git (pseudo et e-mail des commits) |
+| N° | Nom | Prénom | Numéro d'étudiant | E-mail | Identifiant Git |
 |---|---|---|---|---|---|
-| 1 |Razafindrazaka |Tiana Finaritra | 5070| fifigege427@gmail.com| Finaritra68|
+| 1 | Razafindrazaka | Tiana Finaritra | 5070 | fifigege427@gmail.com | Finaritra68 |
 | 2 | | | | | |
-
-> L'identifiant Git doit correspondre aux auteurs des commits (`git config user.name` et `git config user.email`). Chaque membre fait ses propres commits depuis son compte.
 
 ---
 
 ## 2. Répartition des tâches
 
-Une ligne par étape de la partie 1. Les informations personnelles et les commits réels restent .
-
 | Étape | Tâche | Responsable principal | Aide apportée par | Statut | Commits (hash courts) |
 |---|---|---|---|---|---|
-| 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | 1 | ChatGPT | fait |  |
-| 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base |  |  | à faire |  |
-| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil |  |  | à faire |  |
-| 3 | Fiche produit dynamique (prix, quantité et total), produits similaires |  |  | à faire |  |
+| 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | 1 | ChatGPT | fait | |
+| 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | 1 | ChatGPT | fait | |
+| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | | | à faire | |
+| 3 | Fiche produit dynamique (prix, quantité et total), produits similaires | | | à faire | |
 
 ---
 
 ## 3. Journal chronologique
 
-| Date | Début | Fin | Auteur | Étape | Travail réalisé | Fichiers touchés | Commit(s) | Résultat (OK, partiel, bloqué) |
+| Date | Début | Fin | Auteur | Étape | Travail réalisé | Fichiers touchés | Commit(s) | Résultat |
 |---|---|---|---|---|---|---|---|---|
-| 17/12/2026 |  8:40|9:10  | Razafindrazaka Tiana Finaritra  | 0 | Création de la structure FlightPHP, séparation du layout/header/footer, extraction des styles du template et préparation de la page d'accueil. Vérification navigateur à effectuer. | `composer.json`, `public/index.php`, `public/.htaccess`, `public/assets/css/style.css`, `public/assets/images/`, `app/views/layout.php`, `app/views/partials/header.php`, `app/views/partials/footer.php`, `app/views/home.php`, `data/shop.db`, `README.md` |1  | OK|
+| 17/12/2026 | 8:40 | 9:10 | Razafindrazaka Tiana Finaritra | 0 | Création de la structure FlightPHP, séparation du layout/header/footer, extraction des styles du template et préparation de la page d'accueil. | `composer.json`, `public/index.php`, `public/.htaccess`, `public/assets/css/style.css`, `public/assets/images/`, `app/views/layout.php`, `app/views/partials/header.php`, `app/views/partials/footer.php`, `app/views/home.php`, `README.md` | 1 | OK |
+| 17/12/2026 | | | Razafindrazaka Tiana Finaritra | 1 | Création de la table des catégories SQLite et affichage dynamique des catégories dans le menu, la bande, les vignettes et le footer. Initialisation de la base de données et vérification de son contenu. | `sql/schema.sql`, `data/shop.db`, `app/models/categorie.php`, `public/index.php`, `app/views/partials/header.php`, `app/views/partials/footer.php`, `app/views/home.php` | | OK |
+| | | | | 2 | | | | |
+| | | | | 3 | | | | |
 
 ---
 
@@ -53,15 +46,16 @@ Une ligne par étape de la partie 1. Les informations personnelles et les commit
 
 ### Prompt n° 1
 
-- **Date et heure :** 
-- **Auteur :** 
+- **Date et heure :**
+- **Auteur :**
 - **Outil et modèle :** ChatGPT
-- **Étape concernée :** 0 
+- **Étape concernée :** 0
 - **Objectif visé :** Demander un accompagnement étape par étape pour le TD E-commerce FlightPHP, avec code, explications, tests, commits et journal.
 
 **Prompt envoyé :**
 
-```textContexte : TD « E-commerce FlightPHP, partie 1 » (fichiers joints : sujet PDF, template/version-A, JOURNAL-DE-TRAVAIL-partie1.md). PHP, FlightPHP 3, SQLite via PDO.
+```text
+Contexte : TD « E-commerce FlightPHP, partie 1 » (fichiers joints : sujet PDF, template/version-A, JOURNAL-DE-TRAVAIL-partie1.md). PHP, FlightPHP 3, SQLite via PDO.
 
 Tâche : ÉTAPE 0 uniquement. Mise en place technique :
 - arborescence du sujet, composer.json ;
@@ -87,28 +81,58 @@ Si une information manque ou si le sujet est ambigu, pose-moi une seule question
 
 **Réponse de l'IA (résumé en 2 à 5 lignes) :**
 
-> Le projet est organisé autour de FlightPHP avec un point d'entrée unique, un layout commun et des vues séparées. Les styles du template sont externalisés et les chemins des ressources deviennent absolus.
+Le projet est organisé autour de FlightPHP avec un point d'entrée unique, un layout commun et des vues séparées. Les styles du template sont externalisés et les chemins des ressources deviennent absolus.
 
-**Utilisation de la réponse :** `utilisée après modification`
+**Utilisation de la réponse :** utilisée après modification.
 
-- **Modifications faites par l'étudiant et raison :** 
-- **Vérification :**  (démarrage du serveur et comparaison visuelle avec `template/version-A/index.html` dans le navigateur).
-- **Fichier(s) et commit concernés :** fichiers de l'étape 0 listés en section 3 ; commit : .
-- **Explication personnelle :** 
+**Modifications faites par l'étudiant et raison :**
+
+**Vérification :**
+
+**Fichier(s) et commit concernés :** fichiers de l'étape 0 listés en section 3 ; commit : 1.
+
+**Explication personnelle :**
+
+### Prompt n° 2
+
+- **Date et heure :**
+- **Auteur :**
+- **Outil et modèle :** ChatGPT
+- **Étape concernée :** 1
+- **Objectif visé :** Diagnostiquer et corriger le problème HTTP 500 lié à la base SQLite.
+
+**Prompt envoyé :**
+
+Demande d'aide pour résoudre une erreur HTTP 500 lors du lancement du serveur PHP et de l'accès à la page d'accueil.
+
+**Réponse de l'IA (résumé en 2 à 5 lignes) :**
+
+Vérification des extensions SQLite, initialisation de la base de données avec `sql/schema.sql`, puis vérification de la présence des catégories dans la table `categorie`.
+
+**Utilisation de la réponse :** utilisée.
+
+**Modifications faites par l'étudiant et raison :**
+
+**Vérification :** après initialisation de la base et redémarrage du serveur, la page d'accueil est devenue accessible.
+
+**Fichier(s) et commit concernés :** `data/shop.db`, `sql/schema.sql`.
+
+**Explication personnelle :**
 
 ### Récapitulatif des prompts
 
 | N° | Auteur | Étape | Utilisation (telle quelle, modifiée, rejetée) | Commit |
 |---|---|---|---|---|
-| 1 | Finaritra | 0 | modifiée |  |
+| 1 | Finaritra | 0 | modifiée | 1 |
+| 2 | Finaritra | 1 | utilisée | |
 
 ---
 
 ## 5. Difficultés rencontrées
 
-| Date | Auteur | Étape | Problème (message d'erreur exact) | Cause trouvée | Solution appliquée | Source utilisée (cours, documentation, IA, camarade) |
+| Date | Auteur | Étape | Problème (message d'erreur exact) | Cause trouvée | Solution appliquée | Source utilisée |
 |---|---|---|---|---|---|---|
-|  |  | 0 |  |  |  |  |
+| 17/12/2026 | Razafindrazaka Tiana Finaritra | 1 | Erreur HTTP 500 lors de l'accès à la page d'accueil. | La base SQLite ne contenait pas encore la table `categorie`. | Initialisation de la base avec `sqlite3 data/shop.db < sql/schema.sql`, puis vérification des catégories et redémarrage du serveur PHP. | ChatGPT et terminal Linux |
 
 ---
 
@@ -116,25 +140,25 @@ Si une information manque ou si le sujet est ambigu, pose-moi une seule question
 
 ### Contribution de chaque membre
 
-Coller ici le résultat de la commande suivante, exécutée à la fin du TD :
+Résultat de la commande :
 
-```text
+```bash
 git shortlog -sne --all
 ```
 
 | Membre | Nombre de commits | Part estimée du travail (%) | Parties réalisées |
 |---|---|---|---|
-| | | | |
+| Tiana Finaritra | | | Étapes 0 et 1 |
 | | | | |
 
-### Questions de compréhension (réponses individuelles, 3 lignes maximum)
+### Questions de compréhension
 
 | Question | Réponse de l'étudiant 1 | Réponse de l'étudiant 2 |
 |---|---|---|
-| Pourquoi les chemins `assets/images/...` du template ont-ils été remplacés par `/assets/images/...` ? | | |
-| Pourquoi les styles écrits en ligne dans les pages du template ont-ils été regroupés dans `style.css` avec des variables CSS ? | | |
-| Pourquoi utilise-t-on une requête préparée au lieu de concaténer l'identifiant dans le SQL ? | | |
-| Quelle partie du code a été la plus difficile à écrire, et pourquoi ? | | |
+| Pourquoi les chemins `assets/images/...` du template ont-ils été remplacés par `/assets/images/...` ? | Le `/` au début indique un chemin depuis la racine du site. Cela permet de retrouver les images même lorsqu'on change de page ou de route. | |
+| Pourquoi les styles écrits en ligne dans les pages du template ont-ils été regroupés dans `style.css` avec des variables CSS ? | Cela centralise les styles, évite les répétitions et facilite les modifications de l'apparence du site. Les variables CSS permettent de réutiliser les mêmes couleurs et valeurs. | |
+| Pourquoi utilise-t-on une requête préparée au lieu de concaténer l'identifiant dans le SQL ? | Une requête préparée protège contre les injections SQL et permet de transmettre les valeurs séparément de la requête. | |
+| Quelle partie du code a été la plus difficile à écrire, et pourquoi ? | La connexion à SQLite et l'affichage dynamique des données ont demandé le plus d'attention, car il fallait vérifier les tables, les requêtes et les données affichées. | |
 
 ---
 
@@ -142,23 +166,23 @@ git shortlog -sne --all
 
 | Étape | Terminé (oui, partiel, non) | Reste à faire ou limites connues |
 |---|---|---|
-| 0 | partiel | Installer les dépendances avec Composer, lancer FlightPHP et comparer la page d'accueil au template dans le navigateur. Vérifier également les derniers détails de fidélité CSS. |
-| 1 | non |  |
-| 2 | non |  |
-| 3 | non |  |
+| 0 | oui | |
+| 1 | oui | |
+| 2 | non | Créer la table `produit`, la page `/produits`, le filtre par catégorie et les nouveautés de l'accueil. |
+| 3 | non | Créer la fiche produit dynamique avec prix, quantité, total et produits similaires. |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Le dépôt est accessible à l'enseignant (public ou accès accordé)
-- [ ] Le lien du dépôt et le hash du dernier commit sont renseignés (section 1)
-- [ ] Tous les membres ont des commits à leur nom
-- [ ] Les messages de commit suivent le format `[etape-N] description courte`
-- [ ] Le fichier `sql/schema.sql` crée la base et insère des données de test (catégories et produits)
-- [ ] Le projet démarre avec `composer install` puis `php -S localhost:8000 -t public`
-- [ ] Les pages d'accueil, de liste et de fiche sont fidèles à `index.html`, `products.html` et `single-product.html` (couleurs, polices, images)
-- [ ] Les chemins des images et des feuilles CSS commencent par `/` et les styles sont dans `public/assets/css/`
-- [ ] Les sections 2, 3, 4 et 6 sont remplies
-- [ ] Chaque prompt IA figure dans la section 4, avec son auteur
-- [ ] Les lignes d'exemple ont été supprimées
+- [ ] Le dépôt est accessible à l'enseignant (public ou accès accordé).
+- [ ] Le lien du dépôt et le hash du dernier commit sont renseignés.
+- [ ] Tous les membres ont des commits à leur nom.
+- [ ] Les messages de commit suivent le format `[etape-N] description courte`.
+- [ ] Le fichier `sql/schema.sql` crée la base et insère des données de test (catégories et produits).
+- [ ] Le projet démarre avec `composer install` puis `php -S localhost:8000 -t public`.
+- [ ] Les pages d'accueil, de liste et de fiche sont fidèles aux templates.
+- [ ] Les chemins des images et des feuilles CSS commencent par `/` et les styles sont dans `public/assets/css/`.
+- [ ] Les sections 2, 3, 4 et 6 sont remplies.
+- [ ] Chaque prompt IA figure dans la section 4, avec son auteur.
+- [ ] Les lignes d'exemple ont été supprimées.

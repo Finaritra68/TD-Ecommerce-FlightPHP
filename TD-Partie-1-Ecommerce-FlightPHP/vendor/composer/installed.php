@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'td/ecommerce-flightphp',
-        'pretty_version' => 'dev-master',
-        'version' => 'dev-master',
-        'reference' => '10aa1a7d063a4d00f52ea2d37920de0faf40d87b',
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => '73d323eb66228007a88c96387c16904ad0028681',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -26,9 +26,9 @@
             ),
         ),
         'td/ecommerce-flightphp' => array(
-            'pretty_version' => 'dev-master',
-            'version' => 'dev-master',
-            'reference' => '10aa1a7d063a4d00f52ea2d37920de0faf40d87b',
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '73d323eb66228007a88c96387c16904ad0028681',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

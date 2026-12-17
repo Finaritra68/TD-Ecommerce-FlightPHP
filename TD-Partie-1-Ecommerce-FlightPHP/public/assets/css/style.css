@@ -135,3 +135,7 @@ img { max-width: 100%; }
 /* Décalage alterné des vignettes de catégories, géré par la structure. */
 section .category-grid > a:nth-child(2),
 section .category-grid > a:nth-child(4) { margin-top: 56px; }
+/* Décalage automatique des vignettes paires */
+.tpl-style-28 > a:nth-child(even) {
+    margin-top: 56px;
+}
