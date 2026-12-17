@@ -1,0 +1,9 @@
+{
+  "name": "td/ecommerce-flightphp",
+  "description": "TD E-commerce FlightPHP - partie 1",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "flightphp/core": "^3.0"
+  }
+}
